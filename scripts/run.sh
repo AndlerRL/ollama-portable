@@ -1,5 +1,11 @@
 #!/bin/bash
 
+if [ ! -t 0 ] || [ ! -t 1 ]; then
+    echo "Error: interactive chat requires a terminal. For scripts, use the API instead:" >&2
+    echo "  curl http://localhost:${OLLAMA_HOST_PORT:-11434}/api/generate -d '{\"model\":\"llama3.2\",\"prompt\":\"Hello\"}'" >&2
+    exit 1
+fi
+
 MODEL_ID=""
 
 while [[ $# -gt 0 ]]; do
